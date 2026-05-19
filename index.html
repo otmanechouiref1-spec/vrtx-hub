@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="{{ lang }}" dir="{{ 'rtl' if lang == 'ar' else 'ltr' }}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VRTX HUB v2.0 - Future Interface</title>
+    <style>
+        /* تصميم مستقبلي يعتمد على الشفافية الزجاجية والإضاءة النيون النفاذة */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background: radial-gradient(circle at 50% 50%, #1a102f 0%, #080511 100%);
+            color: #f1f5f9;
+            min-height: 100vh;
+            position: relative;
+            padding-bottom: 100px;
+            overflow-x: hidden;
+        }
+
+        /* خلفية نيون مضيئة خلف الشاشة لإعطاء عمق مستقبلي */
+        body::before {
+            content: '';
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(168,85,247,0.15) 0%, rgba(0,0,0,0) 70%);
+            top: 20%;
+            right: -10%;
+            z-index: -1;
+        }
+
+        header {
+            background: rgba(21, 23, 30, 0.6);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(168, 85, 247, 0.25);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        .brand-title {
+            font-size: 24px;
+            font-weight: 800;
+            background: linear-gradient(45deg, #ff007f, #a855f7, #00f2fe);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 20px rgba(168,85,247,0.3);
+        }
+
+        .nav-controls {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .lang-switch a {
+            color: #00f2fe;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 14px;
+            padding: 6px 14px;
+            border: 1px solid rgba(0, 242, 254, 0.4);
+            border-radius: 20px;
+            background: rgba(0, 242, 254, 0.05);
+            transition: all 0.3s ease;
+        }
+
+        .lang-switch a:hover {
+            background: #00f2fe;
+            color: #080511;
+            box-shadow: 0 0 15px rgba(0, 242, 254, 0.6);
+        }
+
+        .login-btn {
+            background: linear-gradient(90deg, #a855f7, #ff007f);
+            color: white;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: bold;
+            box-shadow: 0 0 15px rgba(255, 0, 127, 0.4);
+            transition: 0.3s ease;
+        }
+
+        .login-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 25px rgba(255, 0, 127, 0.7);
+        }
+
+        .main-container {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .hero-section {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .hero-section h1 {
+            font-size: 32px;
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 12px;
+        }
+
+        .hero-section p {
+            color: #94a3b8;
+            font-size: 15px;
+        }
+
+        /* شبكة الأدوات الستة بدون أي تشتيت سفلي */
+        .tools-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+            gap: 30px;
+        }
+
+        /* تأثير بطاقات الزجاج المستقبلي المتناسق مع الصورة */
+        .tool-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-radius: 16px;
+            padding: 25px;
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+        }
+
+        .tool-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            border-radius: 16px;
+            background: linear-gradient(135deg, rgba(168,85,247,0.1), rgba(255,0,127,0.1));
+            opacity: 0;
+            transition: opacity 0.4s;
+            z-index: -1;
+        }
+
+        .tool-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            border-color: rgba(168, 85, 247, 0.5);
+            box-shadow: 0 10px 30px rgba(168, 85, 247, 0.2);
+        }
+
+        .tool-card:hover::before {
+            opacity: 1;
+        }
+
+        .tool-card h2 {
+            font-size: 19px;
+            color: #ffffff;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .tool-card p {
+            color: #94a3b8;
+            font-size: 13px;
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+
+        .tool-input {
+            width: 100%;
+            padding: 12px;
+            background: rgba(0, 0, 0, 0.4);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            color: #fff;
+            margin-bottom: 12px;
+            font-size: 14px;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        .tool-input:focus {
+            border-color: #00f2fe;
+            box-shadow: 0 0 10px rgba(0, 242, 254, 0.3);
+        }
+
+        .tool-action-btn {
+            background: linear-gradient(90deg, #1f1b40, #2d124d);
+            border: 1px solid rgba(168, 85, 247, 0.4);
+            color: white;
+            padding: 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            width: 100%;
+            transition: all 0.3s ease;
+        }
+
+        .tool-action-btn:hover {
+            background: linear-gradient(90deg, #a855f7, #ff007f);
+            box-shadow: 0 0 15px rgba(168, 85, 247, 0.5);
+            border-color: transparent;
+        }
+
+        .tool-output {
+            margin-top: 15px;
+            padding: 12px;
+            background: rgba(0, 0, 0, 0.3);
+            border-left: 3px solid #ff007f;
+            border-radius: 4px;
+            font-size: 13px;
+            word-break: break-all;
+            color: #00f2fe;
+            display: none;
+            font-family: 'Courier New', Courier, monospace;
+        }
+
+        /* نافذة تسجيل الدخول المستقبلية المتطورة */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(5, 3, 10, 0.85);
+            backdrop-filter: blur(10px);
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .modal-content {
+            background: rgba(21, 23, 30, 0.9);
+            border: 1px solid #a855f7;
+            padding: 40px;
+            border-radius: 16px;
+            width: 360px;
+            text-align: center;
+            box-shadow: 0 0 40px rgba(168, 85, 247, 0.4);
+        }
+
+        .modal-content h3 {
+            margin-bottom: 25px;
+            color: white;
+            font-size: 22px;
+        }
+
+        .close-modal {
+            margin-top: 15px;
+            color: #94a3b8;
+            cursor: pointer;
+            font-size: 13px;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .close-modal:hover { color: #ff007f; }
+
+        /* شريط التذييل النظيف والمعاصر */
+        footer {
+            background: rgba(8, 5, 17, 0.9);
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            padding: 25px;
+            text-align: center;
+            color: #4b5563;
+            font-size: 13px;
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+        }
+    </style>
+</head>
+<body>
+
+    <header style="direction: ltr !important; display: flex; justify-content: space-between; align-items: center; padding: 20px 40px; background: rgba(21, 23, 30, 0.6); backdrop-filter: blur(12px); border-bottom: 1px solid rgba(168, 85, 247, 0.25);">
+        <div class="brand-title">VRTX HUB v2.0</div>
+        <div class="nav-controls">
+          <div class="lang-switch" style="display: flex; gap: 8px; align-items: center;">
+                <a href="?lang=ar" class="lang-link-ar" style="text-decoration: none; font-weight: bold; color: #00f2fe;">العربية</a>
+                <span style="color: rgba(255,255,255,0.3);">|</span>
+                <a href="?lang=en" class="lang-link-en" style="text-decoration: none; font-weight: bold; color: #00f2fe;">English</a>
+            </div>
+            <button class="login-btn" onclick="openLoginModal()">
+                {{ 'تسجيل الدخول' if lang == 'ar' else 'Login' }}
+            </button>
+        </div>
+    </header>
+
+    <div class="main-container">
+        <div class="hero-section">
+            <h1>{{ 'المنصة المتكاملة - VRTX HUB v2.0' if lang == 'ar' else 'Integrated Platform - VRTX HUB v2.0' }}</h1>
+            <p>{{ 'تطبيقات متطورة تعمل بالكامل محلياً وبسرعة فائقة لحماية وتأمين أعمالك' if lang == 'ar' else 'Advanced applications operating fully locally with speed to protect your business.' }}</p>
+        </div>
+
+        <div class="tools-grid">
+
+            <div class="tool-card">
+                <h2>📸 {{ 'مولد الـ QR Code' if lang == 'ar' else 'QR Code Generator' }}</h2>
+                <p>{{ 'حول أي رابط أو نص إلى رمز استجابة سريعة فوراً وبأعلى جودة محلية.' if lang == 'ar' else 'Instantly convert links or text strings into high-quality QR Codes.' }}</p>
+                <input type="text" id="qr-input" class="tool-input" placeholder="https://vrtx-server.local">
+                <button class="tool-action-btn" onclick="generateQR()">{{ 'توليد الكود' if lang == 'ar' else 'Generate' }}</button>
+                <div class="tool-output" id="qr-output" style="text-align: center;"></div>
+            </div>
+
+            <div class="tool-card">
+                <h2>📝 {{ 'حاسبة الكلمات والحروف' if lang == 'ar' else 'Word & Character Counter' }}</h2>
+                <p>{{ 'قم بتحليل نصوصك بدقة وحساب كافة الحروف والكلمات فوراً وعبر خوارزمية ذكية.' if lang == 'ar' else 'Analyze texts instantly to calculate word strings and spacing indexes.' }}</p>
+                <input type="text" id="counter-input" class="tool-input" placeholder="{{ 'ضع النص هنا...' if lang == 'ar' else 'Type text here...' }}">
+                <button class="tool-action-btn" onclick="countText()">{{ 'تحليل ميكانيكي' if lang == 'ar' else 'Analyze Text' }}</button>
+                <div class="tool-output" id="counter-output"></div>
+            </div>
+
+            <div class="tool-card">
+                <h2>🔑 {{ 'مولد كلمات المرور' if lang == 'ar' else 'Password Generator' }}</h2>
+                <p>{{ 'أنشئ سلاسل تشفير وحماية فائقة القوة ومحصنة بالكامل ضد الإختراقات بضغطة زر.' if lang == 'ar' else 'Generate highly protected password keys to fortify your databases.' }}</p>
+                <button class="tool-action-btn" onclick="generatePassword()">{{ 'توليد مفتاح أمان' if lang == 'ar' else 'Generate Key' }}</button>
+                <div class="tool-output" id="password-output"></div>
+            </div>
+
+            <div class="tool-card">
+                <h2>⏱️ {{ 'عداد الوقت التنازلي' if lang == 'ar' else 'Countdown Timer' }}</h2>
+                <p>{{ 'مؤقت زمني رقمي مشفر متزامن مع المعالج لإدارة فترات تركيزك بكفاءة.' if lang == 'ar' else 'Synchronized countdown engine designed to manage server production tasks.' }}</p>
+                <input type="number" id="timer-input" class="tool-input" placeholder="{{ 'الوقت بالثواني...' if lang == 'ar' else 'Seconds...' }}">
+                <button class="tool-action-btn" onclick="startTimer()">{{ 'تفعيل العداد' if lang == 'ar' else 'Start Engine' }}</button>
+                <div class="tool-output" id="timer-output" style="text-align: center; font-size: 18px; font-weight: bold;">00:00</div>
+            </div>
+
+            <div class="tool-card">
+                <h2>🧮 {{ 'الحاسبة العلمية السريعة' if lang == 'ar' else 'Quick Math Calculator' }}</h2>
+                <p>{{ 'أداة حسابية متطورة لحل المعادلات الرياضية المعقدة في جزء من الثانية.' if lang == 'ar' else 'Instant math string evaluations executed natively on your local node.' }}</p>
+                <input type="text" id="calc-input" class="tool-input" placeholder="e.g. 5 * (100 / 4) + 20">
+                <button class="tool-action-btn" onclick="calculateMath()">{{ 'المعالجة الحسابية' if lang == 'ar' else 'Evaluate' }}</button>
+                <div class="tool-output" id="calc-output"></div>
+            </div>
+
+            <div class="tool-card">
+                <h2>🔒 {{ 'مشفر النصوص الحساسة' if lang == 'ar' else 'Text Encrypter' }}</h2>
+                <p>{{ 'شفر وحوّل بياناتك الحساسة إلى ترميز SHA256 غير قابل للكسر بالكامل.' if lang == 'ar' else 'Secure and encrypt your plain texts using cryptographic SHA256 layers.' }}</p>
+                <input type="text" id="encrypt-input" class="tool-input" placeholder="{{ 'اكتب النص المراد تأمينه...' if lang == 'ar' else 'Text to secure...' }}">
+                <button class="tool-action-btn" onclick="encryptText()">{{ 'تشفير آمن' if lang == 'ar' else 'Encrypt Data' }}</button>
+                <div class="tool-output" id="encrypt-output"></div>
+            </div>
+
+            <div class="tool-card">
+                <h2>🎬 {{ 'جلب غلاف اليوتيوب' if lang == 'ar' else 'YouTube Thumbnail Grabber' }}</h2>
+                <p>{{ 'ضع رابط فيديو اليوتيوب هنا للحصول على غلاف الفيديو بجودة عالية فوراً.' if lang == 'ar' else 'Paste YouTube video link to extract the thumbnail image instantly.' }}</p>
+                <input type="text" id="yt-input" class="tool-input" placeholder="https://www.youtube.com/watch?v=XXXXXX">
+                <button class="tool-action-btn" onclick="getThumbnail()">{{ 'جلب الغلاف' if lang == 'ar' else 'Get Thumbnail' }}</button>
+                <div class="tool-output" id="yt-output" style="text-align: center;"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="loginModal">
+        <div class="modal-content">
+            <h3>{{ 'تسجيل دخول الآمن' if lang == 'ar' else 'Secure Login' }}</h3>
+            <input type="text" id="username" class="tool-input" placeholder="Username">
+            <input type="password" id="password" class="tool-input" placeholder="Password">
+            <button class="tool-action-btn" onclick="submitLogin()">{{ 'اتصال' if lang == 'ar' else 'Connect' }}</button>
+            <div class="close-modal" onclick="closeLoginModal()">{{ 'إلغاء' if lang == 'ar' else 'Cancel' }}</div>
+        </div>
+    </div>
+
+    <footer>
+        <p>© VRTX HUB 2016 - 2026 | {{ 'تطبيقات متطورة تعمل بالكامل محلياً وبسرعة فائقة لحماية وتأمين أعمالك.' if lang == 'ar' else 'Advanced apps running completely locally with super speed to secure your assets.' }}</p>
+    </footer>
+        
+    <script>
+        function openLoginModal() { document.getElementById('loginModal').style.display = 'flex'; }
+        function closeLoginModal() { document.getElementById('loginModal').style.display = 'none'; }
+
+        function getThumbnail() {
+            const urlInput = document.getElementById('yt-input').value;
+            const out = document.getElementById('yt-output');
+            
+            fetch('/api/tools/thumbnail', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({url: urlInput})
+            })
+            .then(res => res.json())
+            .then(data => {
+                out.style.display = 'block';
+                if(data.result !== "Error") {
+                    out.innerHTML = `
+                        <img src="${data.result}" alt="Thumbnail" style="border: 2px solid #00f2fe; border-radius:8px; margin-top:15px; width:100%; max-width:280px; box-shadow: 0 0 15px rgba(0, 242, 254, 0.3);"><br>
+                        <a href="${data.result}" target="_blank" style="color:#ff007f; text-decoration:none; font-weight:bold; display:inline-block; margin-top:10px; font-size:14px;">👉 {{ 'فتح الصورة بجودة عالية HD' if lang == 'ar' else 'Open HD Image' }}</a>
+                    `;
+                } else {
+                    out.innerHTML = `<span style="color:#ff007f;">{{ 'المرجو إدخال رابط يوتيوب صحيح' if lang == 'ar' else 'Please enter a valid YouTube URL' }}</span>`;
+                }
+            })
+            .catch(err => {
+                out.style.display = 'block';
+                out.innerHTML = `<span style="color:#ff007f;">Error connecting to server</span>`;
+            });
+        }
+
+        function submitLogin() {
+            const u = document.getElementById('username').value;
+            const p = document.getElementById('password').value;
+            fetch('/api/login', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({username: u, password: p})
+            })
+            .then(res => res.json())
+            .then(data => {
+                alert('{{ lang }}' === 'ar' ? data.message_ar : data.message_en);
+                if(data.success) closeLoginModal();
+            });
+        }
+
+        function generatePassword() {
+            fetch('/api/tools/password', { method: 'POST' })
+            .then(res => res.json())
+            .then(data => {
+                const out = document.getElementById('password-output');
+                out.style.display = 'block';
+                out.innerText = data.result;
+            });
+        }
+
+        function countText() {
+            const text = document.getElementById('counter-input').value;
+            fetch('/api/tools/counter', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({text: text})
+            })
+            .then(res => res.json())
+            .then(data => {
+                const out = document.getElementById('counter-output');
+                out.style.display = 'block';
+                out.innerHTML = `{{ 'الكلمات' if lang == 'ar' else 'Words' }}: ${data.words} | {{ 'الحروف' if lang == 'ar' else 'Characters' }}: ${data.chars}`;
+            });
+        }
+
+        function encryptText() {
+            const text = document.getElementById('encrypt-input').value;
+            fetch('/api/tools/encrypt', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({text: text})
+            })
+            .then(res => res.json())
+            .then(data => {
+                const out = document.getElementById('encrypt-output');
+                out.style.display = 'block';
+                out.innerText = data.result;
+            });
+        }
+
+        function generateQR() {
+            const text = document.getElementById('qr-input').value;
+            fetch('/api/tools/qrcode', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({text: text})
+            })
+            .then(res => res.json())
+            .then(data => {
+                const out = document.getElementById('qr-output');
+                out.style.display = 'block';
+                out.innerHTML = `<img src="${data.result}" alt="QR" style="border: 2px solid #ff007f; border-radius:8px; margin-top:10px; width:130px;">`;
+            });
+        }
+
+        function calculateMath() {
+            const expr = document.getElementById('calc-input').value;
+            fetch('/api/tools/calc', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({expression: expr})
+            })
+            .then(res => res.json())
+            .then(data => {
+                const out = document.getElementById('calc-output');
+                out.style.display = 'block';
+                out.innerText = `Result: ${data.result}`;
+            });
+        }
+
+        function buildProject() {
+            const name = document.getElementById('project-input').value;
+            fetch('/api/tools/projects', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({name: name})
+            })
+            .then(res => res.json())
+            .then(data => {
+                const out = document.getElementById('project-output');
+                out.style.display = 'block';
+                out.innerText = data.result;
+            });
+        }
+
+        let timerInterval;
+        function startTimer() {
+            clearInterval(timerInterval);
+            let sec = parseInt(document.getElementById('timer-input').value) || 0;
+            const out = document.getElementById('timer-output');
+            out.style.display = 'block';
+            
+            timerInterval = setInterval(() => {
+                if(sec <= 0) {
+                    clearInterval(timerInterval);
+                    out.innerText = "Target Reached! ⚡";
+                } else {
+                    sec--;
+                    let m = Math.floor(sec / 60).toString().padStart(2, '0');
+                    let s = (sec % 60).toString().padStart(2, '0');
+                    out.innerText = `${m}:${s}`;
+                }
+            }, 1000);
+        }
+    </script>
+</body>
+</html>
